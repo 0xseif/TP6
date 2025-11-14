@@ -1,0 +1,72 @@
+<link rel="stylesheet" href="/styles.css">
+
+<div class="container">
+  <h1>Tâches (Total : <%= tasks.length %>)</h1>
+
+  <ul>
+    <% tasks.forEach(task => { %>
+      <li class="<%= task.done ? 'done' : '' %>">
+        <span><%= task.title %></span>
+        <div class="buttons">
+        <button class="toggle-btn" data-id="<%= task.id %>">
+          <%= task.done ? "Mark Undone" : "Mark Done" %>
+        </button>
+
+        <button class="delete-btn" data-id="<%= task.id %>">Supprimer</button>
+        </div>
+
+      </li>
+    <% }) %>
+  </ul>
+
+  <h2>Ajouter une nouvelle tâche</h2>
+  <form id="taskForm">
+    <input type="text" name="title" placeholder="Titre de la tâche">
+    <button type="submit">Ajouter</button>
+  </form>
+  <a href="/">Retour</a>
+</div>
+
+<script>
+document.querySelectorAll('.toggle-btn').forEach(button => {
+  button.addEventListener('click', async () => {
+    const taskId = button.dataset.id;
+    const response = await fetch(`/api/tasks/${taskId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ done: !(button.textContent.includes('Undone')) })
+    });
+    if(response.ok) location.reload();
+    else alert('Erreur lors de la mise à jour de la tâche.');
+  });
+});
+
+document.querySelectorAll('.delete-btn').forEach(button => {
+  button.addEventListener('click', async () => {
+    const taskId = button.dataset.id;
+    const response = await fetch(`/api/tasks/${taskId}`, {
+      method: 'DELETE'
+    });
+    if(response.ok) location.reload();
+    else alert('Erreur lors de la suppression.');
+  });
+});
+
+
+document.getElementById("taskForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const title = e.target.title.value;
+  if(!title.trim()) return alert('Le titre est obligatoire !');
+
+  const res = await fetch("/api/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title })
+  });
+
+  if(res.ok) location.reload();
+  else alert((await res.json()).error);
+});
+
+</script>
+

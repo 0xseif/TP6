@@ -1,0 +1,10 @@
+<link href="/styles.css" rel="stylesheet"/>
+
+<h1>Tâches</h1>
+<ul> <% tasks.forEach(task => { %>
+<li>
+<%= task.title %> - <% if (task.done) { %> <% } else { %> <% } %>
+</li>
+<% }) %>
+</ul>
+<a href="/">Retour à l'accueil</a>

@@ -1,0 +1,72 @@
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #333;
+    margin-top: 0;
+}
+
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Tasks Page */
+.tasks {
+    text-align: center;
+    padding: 20px;
+}
+
+.tasks h1 {
+    margin-top: 0;
+}
+
+.tasks ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.tasks li {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.tasks li:last-child {
+    border-bottom: none;
+}
+
+.tasks a {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+}
+.tasks a:hover {
+    text-decoration: underline;
+}
